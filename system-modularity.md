@@ -1,1 +1,35 @@
-test
+The dependency of class is demonstrate as below
+
+![system modularity](https://github.com/tw7613781/daxiang_trade/blob/master/system%20modularity.png)
+
+how to add a new strategy
+```python
+# in Strategy class, add a new strategy method.
+# interface: input->panda dateframe with ohlvc data, output->signal, 'Buy', or 'Sell', or 'Nothing'
+class Strategy:
+    def NEW_STRATEGY(self, df):
+        pass
+
+# in Portfolio class, edit run method
+class Portfolio:
+# Control your amount or control the order based on your current position and the signal from strategy
+    def run(self):
+        ohlcv = self.data.get_latest_ohlcv(self.bin, 50)
+        signal = self.strategy.MACD(ohlcv)
+        current_position = self.data.get_current_position()[0]
+        if signal == 'Buy':
+            if current_position != 0:
+                self.data.order(-current_position)
+            qty = self.get_qty()
+            self.data.buy(qty)
+        elif signal == 'Sell':
+            if current_position != 0:
+                self.data.order(-current_position)
+            qty = self.get_qty()
+            self.data.sell(qty)
+        else: pass
+# important: this is for web dashboard
+        self.update_balance()
+```
+
+
