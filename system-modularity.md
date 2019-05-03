@@ -2,7 +2,7 @@ The dependency of class is demonstrate as below
 
 ![system modularity](https://github.com/tw7613781/daxiang_trade/blob/master/system%20modularity.png)
 
-how to add a new strategy
+1. how to add a new strategy
 ```python
 # in Strategy class, add a new strategy method.
 # interface: input->panda dateframe with ohlvc data, output->signal, 'Buy', or 'Sell', or 'Nothing'
@@ -32,4 +32,23 @@ class Portfolio:
         self.update_balance()
 ```
 
-
+2. how to customize the system
+By changing the follow params, your can customize the system
+```python
+# Instrument.
+SYMBOL = "XBTUSD"
+# Candle interval for ohlcv data
+# Available size:'1m','5m','1h','1d'
+BIN_SIZE = "1m"
+# Interval
+INTERVAL = {
+    '1m': 1 * 60,
+    '5m': 5 * 60,
+    '1h': 60 * 60,
+    '1d': 24 * 60 * 60
+    }
+# Leverage x
+LEVERAGE= 5
+# rate = order amount / total balance
+RATE = 0.5
+```
