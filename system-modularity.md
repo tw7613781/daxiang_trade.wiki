@@ -35,7 +35,7 @@ class Portfolio:
 #Finally using the portfolio at main loop
    while True:
         if round(time()) % s.INTERVAL[s.BIN_SIZE] == 1:
-            portfolio.portfolio_rsi()
+            portfolio.portfolio_new_strategy()
         sleep(0.5)
 ```
 
