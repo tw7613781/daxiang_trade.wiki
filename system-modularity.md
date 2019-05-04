@@ -30,6 +30,13 @@ class Portfolio:
         else: pass
 # important: this is for web dashboard
         self.update_balance()
+
+#main.py
+#Finally using the portfolio at main loop
+   while True:
+        if round(time()) % s.INTERVAL[s.BIN_SIZE] == 1:
+            portfolio.portfolio_rsi()
+        sleep(0.5)
 ```
 
 2. how to customize the system
