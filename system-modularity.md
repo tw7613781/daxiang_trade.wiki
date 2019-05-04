@@ -13,7 +13,7 @@ class Strategy:
 # in Portfolio class, edit run method
 class Portfolio:
 # Control your amount or control the order based on your current position and the signal from strategy
-    def run(self):
+    def portfolio_new_strategy(self):
         ohlcv = self.data.get_latest_ohlcv(self.bin, 50)
         signal = self.strategy.NEW_STRATEGY(ohlcv)
         current_position = self.data.get_current_position()[0]
