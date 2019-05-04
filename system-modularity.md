@@ -39,7 +39,7 @@ class Portfolio:
         sleep(0.5)
 ```
 
-2. how to customize the system
+2. how to customize the system  
 By changing the follow params, your can customize the system
 ```python
 # Instrument.
