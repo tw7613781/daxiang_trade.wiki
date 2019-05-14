@@ -1,6 +1,6 @@
 The dependency of class is demonstrate as below
 
-![system modularity](https://github.com/tw7613781/daxiang_trade/blob/master/system%20modularity.png)
+![system modularity](https://github.com/tw7613781/daxiang_trade/blob/master/resource/system%20modularity.png)
 
 1. how to add a new strategy
 ```python
